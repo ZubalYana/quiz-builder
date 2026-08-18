@@ -15,7 +15,7 @@ export const apiFetch = async (
     });
 
     if (!res.ok) {
-      throw new Error(`Request failed with status ${res.status}`);
+      throw new Error(`Request failed with status ${res.status}: ${res}`);
     }
 
     return res;

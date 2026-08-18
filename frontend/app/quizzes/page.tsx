@@ -31,6 +31,7 @@ export default function Quizzes() {
     try {
       await apiFetch(`/quizzes/${id}`, { method: 'DELETE' });
       setQuizzes((prev) => prev.filter((quiz) => quiz.id !== id));
+      alert('Success!')
     } catch (err) {
       alert('Failed to delete quiz');
     }

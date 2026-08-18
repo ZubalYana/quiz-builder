@@ -32,6 +32,7 @@ export const quizzesRepository = {
       include: { questions: true },
     });
     return quizzes.map((quiz) => ({
+      id: quiz.id,
       title: quiz.title,
       numberOfQuestions: quiz.questions.length,
     }));
