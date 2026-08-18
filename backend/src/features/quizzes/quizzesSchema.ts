@@ -10,6 +10,9 @@ export const QuestionSchema = z.object({
     checked: z.boolean(),
   })).optional(),
 });
-export const QuizSchema = {
+export const QuizSchema = z.object({
     title: z.string().min(1).max(200),
-}
+    questions: z.array(QuestionSchema).optional()
+});
+
+export type QuizDTO = z.infer<typeof QuizSchema>
