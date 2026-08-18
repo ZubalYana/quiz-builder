@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Question } from '@/types/quiz';
+import type { Question, CheckBoxResponse } from '@/types/quiz';
 import { apiFetch } from '@/services/apiFetch';
 import QuestionCard from '@/components/ui/QuestionCard';
 
@@ -30,7 +30,7 @@ export default function CreateQuiz() {
     setQuestions(questions.filter((_, i) => i !== index));
   };
 
-  const updateQuestion = (index: number, field: keyof Question, value: any) => {
+  const updateQuestion = (index: number, field: keyof Question, value: string | boolean | CheckBoxResponse[] | null) => {
     const updated = [...questions];
     updated[index] = { ...updated[index], [field]: value };
     
@@ -45,7 +45,7 @@ export default function CreateQuiz() {
     setQuestions(updated);
   };
 
-  const updateCheckboxOption = (qIndex: number, optIndex: number, field: 'text' | 'checked', value: any) => {
+  const updateCheckboxOption = (qIndex: number, optIndex: number, field: 'text' | 'checked', value: string | boolean) => {
     const updated = [...questions];
     const opts = updated[qIndex].checkBoxResponse || [];
     opts[optIndex] = { ...opts[optIndex], [field]: value };

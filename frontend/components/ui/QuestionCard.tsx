@@ -1,6 +1,6 @@
 'use client'
 
-import type { Question } from '@/types/quiz';
+import type { Question, CheckBoxResponse } from '@/types/quiz';
 import { 
   TextField, MenuItem, Select, Radio, Checkbox, 
   FormControlLabel, RadioGroup, IconButton, Button 
@@ -12,8 +12,8 @@ interface QuestionCardProps {
   question: Question;
   index: number;
   onRemove: () => void;
-  onUpdate: (field: keyof Question, value: any) => void;
-  onUpdateCheckbox: (optIndex: number, field: 'text' | 'checked', value: any) => void;
+  onUpdate: (field: keyof Question, value: string | boolean | CheckBoxResponse[] | null) => void;
+  onUpdateCheckbox: (optIndex: number, field: 'text' | 'checked', value: string | boolean) => void;
   onAddCheckbox: () => void;
   onRemoveCheckbox: (optIndex: number) => void;
 }

@@ -13,32 +13,37 @@ export default function Quizzes() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  async function fetchQuizzes() {
-    try {
-      const res = await apiFetch('/quizzes', { method: 'GET' });
-      const data = await res.json();
-      setQuizzes(data);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unknown error');
-    } finally {
-      setLoading(false);
-    }
-  }
-
   async function handleDelete(id: string) {
     if (!confirm('Are you sure you want to delete this quiz?')) return;
     try {
       await apiFetch(`/quizzes/${id}`, { method: 'DELETE' });
       setQuizzes((prev) => prev.filter((quiz) => quiz.id !== id));
       alert('Success!')
-    } catch (err) {
+    } catch {
       alert('Failed to delete quiz');
     }
   }
 
   useEffect(() => {
-    fetchQuizzes();
+    let cancelled = false;
+    async function load() {
+      try {
+        const res = await apiFetch('/quizzes', { method: 'GET' });
+        const data = await res.json();
+        if (!cancelled) {
+          setQuizzes(data);
+          setError(null);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Unknown error');
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   return (

@@ -34,8 +34,10 @@ export async function getById(req: Request, res: Response) {
       return res.status(400).json({ error: "Id was not provided" });
     }
     const result = await quizzesService.getById(id);
-    if(result == null) return { error: 'Result throwed null'}
-     if ("error" in result) {
+    if (result == null) {
+      return res.status(404).json({ error: "Quiz not found" });
+    }
+    if ("error" in result) {
       return res.status(400).json({ error: result.error });
     }
     return res.status(200).json(result);

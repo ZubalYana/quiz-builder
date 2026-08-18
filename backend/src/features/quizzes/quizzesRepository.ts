@@ -29,7 +29,7 @@ export const quizzesRepository = {
   
   async getAll() {
     const quizzes = await prisma.quiz.findMany({
-      include: { questions: true },
+      include: { questions: { include: { checkBoxResponse: true } } },
     });
     return quizzes.map((quiz) => ({
       id: quiz.id,
@@ -41,7 +41,7 @@ export const quizzesRepository = {
   async getById(id: string) {
     return await prisma.quiz.findUnique({
       where: { id },
-      include: { questions: true },
+      include: { questions: { include: { checkBoxResponse: true } } },
     });
   },
   
