@@ -42,5 +42,5 @@ model CheckBoxResponse {
   text String
   checked Boolean
   questionId String
-  question Question @relation(fields: [questionId], references: [id])
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
 }
